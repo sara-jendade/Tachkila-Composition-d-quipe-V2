@@ -144,6 +144,8 @@ function ouvrirmodal(index) {
 
 function creercarte(joueur, index) {
 
+    console.log(joueur)
+
     const carte = document.createElement("article");
 
     carte.className = "player-card poste-" + joueur.poste;
@@ -327,6 +329,8 @@ liste.addEventListener("click", function(event) {
 
     const bouton = event.target.closest("button");
 
+
+
     if (!bouton) {
         return;
     }
@@ -361,6 +365,8 @@ liste.addEventListener("click", function(event) {
         for (let i = 0; i < joueurs.length; i++) {
             joueurs[i].capitaine = false;
         }
+;
+        
 
         sauvegarderjoueurs();
 
@@ -371,6 +377,30 @@ liste.addEventListener("click", function(event) {
 
 });
 
+    const   make = document.getElementById("make");
+
+    make.addEventListener("click" , test)
+    function test(){
+         const i = joueurs.length -2 ;
+
+        if( joueurs[i].age > 20 && joueurs[i].age < 25  )
+        {
+            joueurs[i].capitaine = true ;
+        } else{
+            joueurs[i].capitaine = false ;
+            joueurs[i-1].capitaine = true
+        }
+
+
+
+         sauvegarderjoueurs();
+    afficherjoueurs();
+
+    }
+
+
+
+   
 
 
     
